@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(pod install)",
+      "Bash(export LANG=en_US.UTF-8)",
+      "Bash(export LC_ALL=en_US.UTF-8:*)",
+      "Bash(xcrun simctl:*)",
+      "Bash(npm run ios:*)",
+      "Bash(npm start)"
+    ]
+  }
+}

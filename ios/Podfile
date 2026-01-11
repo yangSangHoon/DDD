@@ -1,0 +1,43 @@
+# ENV['RCT_NEW_ARCH_ENABLED'] = '1'
+
+$RN_FOLLY_VERSION = '2024.11.18.00'
+
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+target 'IM26' do
+  # pod 'Folly', :podspec => '../node_modules/react-native/third-party-podspecs/Folly.podspec'
+
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :hermes_enabled => true,
+    :new_arch_enabled => false,
+    :fabric_enabled => false,
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    react_native_post_install(installer)
+
+    installer.pods_project.targets.each do |target|
+      # if target.name.include?('RCT-Folly') || target.name.include?('folly')
+        target.build_configurations.each do |config|
+          config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++20'
+          # C++17 또는 그 이상으로 강제 설정
+        #   config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'gnu++20'
+        # config.build_settings['OTHER_CPLUSPLUSFLAGS'] = '-DFOLLY_NO_CONFIG -DGRPC_AS_FRAMEWORK=1'
+        # end
+    end
+  end
+end
+end
