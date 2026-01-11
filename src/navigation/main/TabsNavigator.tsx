@@ -1,5 +1,5 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { RouteProp } from '@react-navigation/native';
+import { useRoute, RouteProp } from '@react-navigation/native';
 
 import HomeStackNavigator from './stacks/HomeStackNavigator';
 import AStackNavigator from './stacks/AStackNavigator';
@@ -9,12 +9,15 @@ import GStackNavigator from './stacks/GStackNavigator';
 
 const Tab = createBottomTabNavigator();
 
-type TabsNavigatorProps = {
-  route: RouteProp<{ params: { initialTab?: string } }, 'params'>;
+type DrawerParamList = {
+  TabsDrawer: { initialTab?: string } | undefined;
+  ADrawer: { initialTab?: string } | undefined;
+  GDrawer: { initialTab?: string } | undefined;
 };
 
 /** 버텀탭 5개 */
-export default function TabsNavigator({ route }: TabsNavigatorProps) {
+export default function TabsNavigator() {
+  const route = useRoute<RouteProp<DrawerParamList>>();
   const initialTab = route.params?.initialTab || 'HomeTab';
 
   return (

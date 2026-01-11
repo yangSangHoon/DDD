@@ -28,6 +28,14 @@ export default function HomeScreen() {
         <HomeButton title="B" onPress={() => navigation.navigate('BScreen')} />
         <HomeButton title="E" onPress={() => navigation.navigate('ETab')} />
         <HomeButton title="F" onPress={() => navigation.navigate('FDrawer')} />
+        <HomeButton
+          title="👤 프로필"
+          onPress={() => navigation.navigate('ProfileScreen')}
+        />
+        <HomeButton
+          title="📝 게시글"
+          onPress={() => navigation.navigate('PostListScreen')}
+        />
       </View>
     </View>
   );

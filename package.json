@@ -4,12 +4,24 @@
   "private": true,
   "scripts": {
     "android": "react-native run-android",
+    "android:dev": "ENVFILE=.env.development react-native run-android",
+    "android:staging": "ENVFILE=.env.staging react-native run-android",
+    "android:prod": "ENVFILE=.env.production react-native run-android",
     "ios": "react-native run-ios",
-    "lint": "eslint .",
+    "ios:dev": "ENVFILE=.env.development react-native run-ios",
+    "ios:staging": "ENVFILE=.env.staging react-native run-ios",
+    "ios:prod": "ENVFILE=.env.production react-native run-ios",
     "start": "react-native start",
-    "test": "jest"
+    "start:dev": "ENVFILE=.env.development react-native start",
+    "start:staging": "ENVFILE=.env.staging react-native start",
+    "start:prod": "ENVFILE=.env.production react-native start",
+    "lint": "eslint .",
+    "test": "jest",
+    "clean": "cd android && ./gradlew clean && cd .. && cd ios && xcodebuild clean && cd ..",
+    "clean:metro": "npx react-native start --reset-cache"
   },
   "dependencies": {
+    "@react-native-async-storage/async-storage": "^2.2.0",
     "@react-native/new-app-screen": "0.82.0",
     "@react-navigation/bottom-tabs": "^7.9.0",
     "@react-navigation/drawer": "^7.7.10",
@@ -18,11 +30,13 @@
     "@reduxjs/toolkit": "^2.11.2",
     "react": "19.1.1",
     "react-native": "0.82.0",
+    "react-native-config": "^1.6.1",
     "react-native-gesture-handler": "^2.30.0",
     "react-native-reanimated": "^3.19.5",
     "react-native-safe-area-context": "^5.6.0",
     "react-native-screens": "^4.19.0",
-    "react-redux": "^9.2.0"
+    "react-redux": "^9.2.0",
+    "redux-persist": "^6.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

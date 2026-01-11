@@ -1,5 +1,11 @@
 # ENV['RCT_NEW_ARCH_ENABLED'] = '1'
 
+# react-native-config environment file setup
+ENVFILES = {
+  'Debug' => '$(PODS_ROOT)/../../.env.development',
+  'Release' => '$(PODS_ROOT)/../../.env.production',
+}
+
 $RN_FOLLY_VERSION = '2024.11.18.00'
 
 # Resolve react_native_pods.rb with node to allow for hoisting
